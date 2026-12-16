@@ -650,21 +650,6 @@ select.ed-input {
   min-width: 0;
 }
 
-.ed-mcp-client {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-
-.ed-mcp-client h3 {
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.ed-mcp-client .ed-copy-field + .ed-help {
-  margin-top: 8px;
-}
-
 .ed-mcp-empty {
   margin-top: 16px;
 }

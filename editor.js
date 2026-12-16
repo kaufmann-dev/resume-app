@@ -636,22 +636,10 @@ export function initEditor({ document: initialDocument, passcodesData, apiBaseUr
   }
 
   function renderMcpConnect(info) {
-    const { url, serverName } = info;
-    const client = (title, ...body) => h('div', { className: 'ed-mcp-client' }, h('h3', {}, title), ...body);
     return h('section', { className: 'ed-panel', 'aria-labelledby': 'ed-mcp-heading' },
       h('h2', { id: 'ed-mcp-heading' }, 'MCP server'),
-      h('p', { className: 'ed-help' }, 'Add this URL as a remote MCP server (Streamable HTTP). The app opens a browser window where you sign in with Pocket ID and approve its access. No API key is needed.'),
-      copyField('MCP URL', url),
-      client('Claude Code',
-        copyField('Claude Code command', `claude mcp add -s user --transport http ${serverName} ${url}`),
-        h('p', { className: 'ed-help' }, 'Then run ', h('code', { className: 'ed-code' }, '/mcp'), ' and choose Authenticate.')),
-      client('Codex',
-        copyField('Codex command', `codex mcp add ${serverName} --url ${url}`),
-        h('p', { className: 'ed-help' }, 'Then run ', h('code', { className: 'ed-code' }, `codex mcp login ${serverName}`), '.')),
-      client('Claude (web and desktop)',
-        h('p', { className: 'ed-help' }, 'Customize → Connectors → + → Add custom connector, then paste the MCP URL. Claude opens the sign-in window when you connect.')),
-      client('ChatGPT',
-        h('p', { className: 'ed-help' }, 'Settings → Apps → Advanced settings → enable Developer mode, then choose Create app and enter the MCP URL with OAuth authentication.')));
+      h('p', { className: 'ed-help' }, 'Add this URL as a remote MCP server (Streamable HTTP) in your AI agent. It opens a browser window where you sign in with Pocket ID and approve its access. No API key is needed.'),
+      copyField('MCP URL', info.url));
   }
 
   function renderConnectedApps(panel) {
@@ -661,7 +649,7 @@ export function initEditor({ document: initialDocument, passcodesData, apiBaseUr
       h('div', { className: 'ed-panel-heading' }, h('h2', {}, 'Connected apps'), count),
       h('p', { className: 'ed-help' }, 'Revoking stops the app from refreshing its access; any token it already holds expires within 15 minutes.'));
     if (!apps.length) {
-      panel.appendChild(h('p', { className: 'ed-help ed-mcp-empty' }, 'No apps connected yet. Use the steps above to connect one.'));
+      panel.appendChild(h('p', { className: 'ed-help ed-mcp-empty' }, 'No apps connected yet. Add the MCP URL above to an AI agent to connect one.'));
       return;
     }
     const rows = apps.map(app => {

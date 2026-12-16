@@ -408,7 +408,6 @@ test('connected apps are per user and revoking stops refresh', async t => {
 
   const listed = await request(app).get('/api/mcp').set('Cookie', alice.cookie).expect(200);
   assert.equal(listed.body.url, MCP_URL);
-  assert.equal(listed.body.serverName, 'cv_resume');
   assert.deepEqual(listed.body.apps.map(entry => [entry.clientId, entry.name]), [[tokens.clientId, 'Test Client']]);
   assert.deepEqual(listed.body.apps[0].scopes, ['openid', 'offline_access', 'resume:read', 'resume:write']);
   assert.ok(listed.body.scopes['resume:write']);

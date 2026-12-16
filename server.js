@@ -53,7 +53,6 @@ function isAllowedBrowserOrigin(origin) {
 // token verifier protect them. Every other route keeps the credentialed same-origin allowlist.
 const PUBLIC_OAUTH_PATHS = new Set(['/mcp', '/auth/oauth2/token', '/auth/oauth2/register', '/auth/oauth2/revoke']);
 const isPublicOAuthPath = pathname => PUBLIC_OAUTH_PATHS.has(pathname) || pathname.startsWith('/.well-known/');
-const MCP_SERVER_NAME = 'cv_resume';
 
 function forwardSetCookies(headers, response) {
   for (const cookie of headers?.getSetCookie?.() ?? []) response.append('Set-Cookie', cookie);
@@ -480,7 +479,7 @@ export function createApp({
 
   app.get('/api/mcp', async (request, response) => {
     if (!requireAdmin(request, response)) return;
-    response.json({ url: mcpUrl, serverName: MCP_SERVER_NAME, scopes: { ...IDENTITY_SCOPES, ...MCP_SCOPES }, apps: await listConnectedApps(storage.pool, request.authContext.userId) });
+    response.json({ url: mcpUrl, scopes: { ...IDENTITY_SCOPES, ...MCP_SCOPES }, apps: await listConnectedApps(storage.pool, request.authContext.userId) });
   });
 
   app.delete('/api/mcp/apps/:clientId', async (request, response) => {
