@@ -24,6 +24,11 @@ TEST_DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/TEST_DATABASE npm test
   - `document-patch.js`: RFC 6902 JSON Patch and per-operation diffing for MCP granular edits.
 - **PDFs:** Résumé PDFs (`en`, `de`) and publication PDFs are stored in PostgreSQL `bytea` (10 MB limit, validated as PDF). Unreferenced publication PDFs older than 24 hours are pruned on content save.
 
+## Frontend
+
+- An element whose CSS class sets `display` ignores the `hidden` attribute. `.editor-overlay [hidden]` handles this inside the editor; elsewhere, add a rule such as `.tbtn-sub[hidden]`.
+- Text in `index.html` stays English until `applyChrome` in `main.js` sets it. Localize every new visible string there.
+
 ## Auth, Origins, and MCP
 
 - `site-config.js` defines `SITE_ORIGIN` and local hostname checks; `auth.js` (`loadAuthConfig`) rejects startup in `NODE_ENV=production` if `ORIGIN` does not match `SITE_ORIGIN`.
