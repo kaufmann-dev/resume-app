@@ -10,7 +10,11 @@
   padding: 0;
 }
 
+/* --primary, --on-primary, and --primary-strong (hovered) are the neutral accent of the design-system skill. */
 [data-theme="light"] {
+  --primary: #191919;
+  --on-primary: #ffffff;
+  --primary-strong: #404040;
   --bg: #ffffff;
   --t1: #111111;
   --t2: #454545;
@@ -23,6 +27,9 @@
 }
 
 [data-theme="dark"] {
+  --primary: #f4f4f4;
+  --on-primary: #0e0e0e;
+  --primary-strong: #d0d0d0;
   --bg: oklch(0.165 0.006 265);
   --t1: oklch(0.94 0.004 265);
   --t2: oklch(0.82 0.005 265);
@@ -94,9 +101,9 @@ body {
   align-items: center;
   justify-content: center;
   padding: 12px 28px;
-  background: var(--t1);
+  background: var(--primary);
   border: none;
-  color: var(--bg);
+  color: var(--on-primary);
   font-family: inherit;
   font-size: 0.7rem;
   font-weight: 600;
@@ -107,7 +114,7 @@ body {
 
 
 .auth-card button:hover {
-  background: var(--t1);
+  background: var(--primary-strong);
 }
 
 .auth-divider {
@@ -775,7 +782,7 @@ html {
 }
 
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--t1);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 
